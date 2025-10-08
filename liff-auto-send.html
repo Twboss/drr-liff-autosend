@@ -1,0 +1,17 @@
+<script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+<script>
+  (async () => {
+    const LIFF_ID = "YOUR_LIFF_ID"; // 👈 ต้องใส่ LIFF ID ของคุณตรงนี้
+    await liff.init({ liffId: LIFF_ID });
+    const msg = new URL(location.href).searchParams.get("msg") || "คุณอยู่ที่สะพานตากสิน";
+
+    if (liff.isInClient()) {
+      await liff.sendMessages([{ type: "text", text: msg }]);
+      liff.closeWindow();
+    } else {
+      alert("กรุณาเปิดลิงก์นี้ในแอป LINE เท่านั้น");
+    }
+  })();
+</script>
+
+
